@@ -17,6 +17,8 @@ def main():
         raise SystemExit("Entry must be a single line.")
     if word_count > 20:
         raise SystemExit("Entry must contain at most 20 words.")
+    if "  " in ENTRY or "\t" in ENTRY:
+        raise SystemExit("Entry must use single spaces between words.")
 
     expected = ENTRY.encode("utf-8")
     output_dir = Path("/output")
